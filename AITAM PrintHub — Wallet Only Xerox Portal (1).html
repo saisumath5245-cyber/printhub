@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="aurora">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AITAM PrintHub — Online Xerox, Prints &amp; Passport Photos (Wallet Only)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Dynamic Multi-Theme Colour System (Cohesive Full-Page Tokens) */
+        :root,
+        [data-theme="aurora"] {
+            --bg-page: #faf7ff;
+            --surface-soft: #f5f0ff;
+            --surface-strip: linear-gradient(90deg, #fdf2f8 0%, #f5f3ff 50%, #ecfeff 100%);
+            --border-soft: #e9d5ff;
+            --accent-primary: #7c3aed;
+            --accent-secondary: #db2777;
+            --accent-badge-bg: #f3e8ff;
+            --accent-badge-text: #6d28d9;
+            --accent-glow: rgba(124, 58, 237, 0.28);
+            --btn-glow: rgba(217, 70, 239, 0.42);
+            --scrollbar-thumb: #c4b5fd;
+            --hero-bg-1: #140a33;
+            --hero-bg-2: #2e1065;
+            --hero-bg-3: #4c1d95;
+            --blob-1: rgba(139, 92, 246, 0.44);
+            --blob-2: rgba(236, 72, 153, 0.36);
+            --blob-3: rgba(6, 182, 212, 0.30);
+            --btn-grad: linear-gradient(135deg, #7c3aed 0%, #d946ef 50%, #f43f5e 100%);
+            --banner-grad: linear-gradient(90deg, #3b0764, #831843, #1e1b4b);
+            --text-vfx-grad: linear-gradient(90deg, #f9a8d4, #fde047, #67e8f9, #c4b5fd, #f9a8d4);
+        }
+
+        [data-theme="sunset"] {
+            --bg-page: #fff8f5;
+            --surface-soft: #fff1eb;
+            --surface-strip: linear-gradient(90deg, #fff1f2 0%, #fff7ed 50%, #fefce8 100%);
+            --border-soft: #fecdd3;
+            --accent-primary: #e11d48;
+            --accent-secondary: #ea580c;
+            --accent-badge-bg: #ffe4e6;
+            --accent-badge-text: #be123c;
+            --accent-glow: rgba(225, 29, 72, 0.24);
+            --btn-glow: rgba(249, 115, 22, 0.42);
+            --scrollbar-thumb: #fda4af;
+            --hero-bg-1: #290916;
+            --hero-bg-2: #581c3a;
+            --hero-bg-3: #7c2d12;
+            --blob-1: rgba(244, 63, 94, 0.44);
+            --blob-2: rgba(251, 146, 60, 0.38);
+            --blob-3: rgba(250, 204, 21, 0.28);
+            --btn-grad: linear-gradient(135deg, #e11d48 0%, #f97316 55%, #f59e0b 100%);
+            --banner-grad: linear-gradient(90deg, #4c0519, #9a3412, #701a75);
+            --text-vfx-grad: linear-gradient(90deg, #fda4af, #fdba74, #fde047, #f9a8d4, #fda4af);
+        }
+
+        [data-theme="ocean"] {
+            --bg-page: #f2fbff;
+            --surface-soft: #e6f7ff;
+            --surface-strip: linear-gradient(90deg, #ecfeff 0%, #f0f9ff 50%, #ecfdf5 100%);
+            --border-soft: #bae6fd;
+            --accent-primary: #0284c7;
+            --accent-secondary: #0d9488;
+            --accent-badge-bg: #e0f2fe;
+            --accent-badge-text: #0369a1;
+            --accent-glow: rgba(2, 132, 199, 0.24);
+            --btn-glow: rgba(13, 148, 136, 0.40);
+            --scrollbar-thumb: #7dd3fc;
+            --hero-bg-1: #041c2c;
+            --hero-bg-2: #0c4a6e;
+            --hero-bg-3: #115e59;
+            --blob-1: rgba(14, 165, 233, 0.42);
+            --blob-2: rgba(20, 184, 166, 0.38);
+            --blob-3: rgba(99, 102, 241, 0.28);
+            --btn-grad: linear-gradient(135deg, #0284c7 0%, #0d9488 55%, #10b981 100%);
+            --banner-grad: linear-gradient(90deg, #082f49, #115e59, #1e3a8a);
+            --text-vfx-grad: linear-gradient(90deg, #67e8f9, #5eead4, #93c5fd, #6ee7b7, #67e8f9);
+        }
+
+        [data-theme="royal"] {
+            --bg-page: #fdf9ff;
+            --surface-soft: #faf2ff;
+            --surface-strip: linear-gradient(90deg, #faf5ff 0%, #fffbeb 50%, #fdf2f8 100%);
+            --border-soft: #e9d5ff;
+            --accent-primary: #9333ea;
+            --accent-secondary: #d97706;
+            --accent-badge-bg: #fef3c7;
+            --accent-badge-text: #92400e;
+            --accent-glow: rgba(147, 51, 234, 0.26);
+            --btn-glow: rgba(217, 119, 6, 0.40);
+            --scrollbar-thumb: #d8b4fe;
+            --hero-bg-1: #190a2b;
+            --hero-bg-2: #3b0764;
+            --hero-bg-3: #451a03;
+            --blob-1: rgba(168, 85, 247, 0.44);
+            --blob-2: rgba(245, 158, 11, 0.36);
+            --blob-3: rgba(244, 114, 182, 0.30);
+            --btn-grad: linear-gradient(135deg, #7e22ce 0%, #db2777 50%, #f59e0b 100%);
+            --banner-grad: linear-gradient(90deg, #2e1065, #701a75, #78350f);
+            --text-vfx-grad: linear-gradient(90deg, #fde047, #f9a8d4, #d8b4fe, #fbbf24, #fde047);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            transition: background-color 0.4s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        /* Theme-Adaptive Utility Classes */
+        .theme-banner {
+            background: var(--banner-grad);
+        }
+
+        .theme-hero {
+            background: radial-gradient(circle at 20% 20%, var(--hero-bg-3) 0%, var(--hero-bg-2) 45%, var(--hero-bg-1) 100%);
+            transition: background 0.45s ease;
+        }
+
+        .theme-strip {
+            background: var(--surface-strip);
+            border-color: var(--border-soft);
+        }
+
+        .theme-surface {
+            background-color: var(--surface-soft);
+            border-color: var(--border-soft);
+        }
+
+        .theme-border {
+            border-color: var(--border-soft);
+        }
+
+        .theme-accent-text {
+            color: var(--accent-primary);
+        }
+
+        .theme-badge {
+            background-color: var(--accent-badge-bg);
+            color: var(--accent-badge-text);
+        }
+
+        .theme-nav-link:hover {
+            color: var(--accent-primary);
+        }
+
+        .theme-input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .theme-btn {
+            background: var(--btn-grad);
+            background-size: 180% 180%;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-position 0.35s ease;
+        }
+        .theme-btn:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -8px var(--btn-glow);
+        }
+
+        /* Theme-Aware Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 9999px; }
+
+        /* Animations */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up { animation: slideUp 0.28s ease-out forwards; }
+
+        @keyframes floatAurora {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(28px, -30px) scale(1.1); }
+            66% { transform: translate(-22px, 20px) scale(0.94); }
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.22); }
+        }
+        @keyframes sparklePop {
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.2); }
+        }
+
+        .aurora-blob { animation: floatAurora 11s ease-in-out infinite; }
+        .aurora-blob-delayed { animation: floatAurora 14s ease-in-out infinite reverse; }
+
+        .text-gradient-vfx {
+            background: var(--text-vfx-grad);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 5.5s ease infinite;
+        }
+
+        .vfx-card {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+        }
+        .vfx-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 38px -14px var(--accent-glow);
+        }
+
+        .heart-beat {
+            display: inline-block;
+            animation: heartPulse 1.7s ease-in-out infinite;
+        }
+
+        .sparkle-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            width: 9px;
+            height: 9px;
+            border-radius: 9999px;
+            animation: sparklePop 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .theme-dot-active {
+            transform: scale(1.24);
+            box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--accent-primary);
+        }
+
+        .mobile-theme-active {
+            box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #0f172a;
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Campus-Only, Student-Run & Wallet-Only Disclaimer Notice Banner -->
+    <div class="theme-banner text-white/95 text-xs sm:text-sm py-2.5 px-4 text-center font-medium border-b border-white/15">
+        <span class="inline-flex flex-wrap items-center justify-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+            <span><strong>Independent Student Initiative</strong> (Not College Staff) • <strong>AITAM, 📍 Tekkali</strong> • <span class="px-2 py-0.5 rounded-full bg-amber-400/25 border border-amber-300/40 text-amber-200 font-extrabold text-[11px]">💳 Wallet Pay Only • No COD</span></span>
+        </span>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b theme-border shadow-sm">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2 group shrink-0 min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl theme-btn text-white flex items-center justify-center shadow-md shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                </div>
+                <div class="truncate">
+                    <div class="font-extrabold text-slate-900 leading-tight text-sm sm:text-lg tracking-tight truncate">AITAM PrintHub</div>
+                    <div class="hidden sm:block text-[10px] sm:text-xs font-bold theme-accent-text leading-tight">Wallet Only Xerox • 📍 Tekkali</div>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden lg:flex items-center gap-5 text-sm font-bold text-slate-600">
+                <a href="#rates" class="theme-nav-link transition">Rates</a>
+                <a href="#order-section" class="theme-nav-link transition">Order Now</a>
+                <button type="button" onclick="openWalletModal('add')" class="theme-nav-link transition">Add Funds</button>
+                <a href="#faq" class="theme-nav-link transition">FAQ</a>
+            </nav>
+
+            <!-- Live Colour Theme Switcher + Wallet + Helpline + Cart -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- 4-Colour Theme Switcher (Desktop) -->
+                <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-100/90 border border-slate-200" title="Change Website Colours">
+                    <span class="text-[10px] font-extrabold text-slate-500 uppercase mr-0.5">Theme</span>
+                    <button type="button" onclick="setTheme('aurora')" data-theme-dot="aurora" aria-label="Aurora Berry Theme" class="w-4 h-4 rounded-full bg-gradient-to-tr from-violet-600 to-pink-500 transition theme-dot-active"></button>
+                    <button type="button" onclick="setTheme('sunset')" data-theme-dot="sunset" aria-label="Sunset Rose Theme" class="w-4 h-4 rounded-full bg-gradient-to-tr from-rose-500 to-amber-400 transition"></button>
+                    <button type="button" onclick="setTheme('ocean')" data-theme-dot="ocean" aria-label="Ocean Breeze Theme" class="w-4 h-4 rounded-full bg-gradient-to-tr from-sky-500 to-teal-400 transition"></button>
+                    <button type="button" onclick="setTheme('royal')" data-theme-dot="royal" aria-label="Royal Gold Theme" class="w-4 h-4 rounded-full bg-gradient-to-tr from-purple-700 to-amber-400 transition"></button>
+                </div>
+
+                <!-- Interactive Wallet Button (Shows Balance & Opens Add Funds) -->
+                <button type="button" onclick="openWalletModal('add')" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs sm:text-sm font-black transition shadow-sm" title="PrintHub Wallet — Tap to Add Funds">
+                    <svg class="w-4 h-4 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                    </svg>
+                    <span id="nav-wallet-balance">₹0</span>
+                    <span class="hidden sm:inline text-[11px] font-extrabold text-amber-700 bg-amber-200/70 px-1.5 py-0.5 rounded-md">+ Add</span>
+                </button>
+
+                <!-- Helpline Button -->
+                <a href="tel:9381250578" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-extrabold transition" title="Call Campus Helpline">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    <span class="hidden md:inline">9381250578</span>
+                </a>
+
+                <!-- Cart Link -->
+                <a href="#cart-panel" class="relative inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl theme-btn text-white text-xs sm:text-sm font-extrabold shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span class="hidden sm:inline">Cart</span>
+                    <span id="nav-cart-count" class="px-1.5 py-0.5 text-[11px] rounded-full bg-white text-slate-900 font-black">0</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile Colour Theme Strip + Quick Add Funds Link -->
+        <div class="xl:hidden flex flex-wrap items-center justify-center gap-2 py-2 px-2 theme-surface border-t theme-border text-[11px] font-bold text-slate-700">
+            <span>Theme:</span>
+            <button type="button" onclick="setTheme('aurora')" data-theme-pill="aurora" class="px-2 py-0.5 rounded-full bg-violet-600 text-white text-[10px] font-extrabold transition mobile-theme-active">Aurora</button>
+            <button type="button" onclick="setTheme('sunset')" data-theme-pill="sunset" class="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-extrabold transition">Sunset</button>
+            <button type="button" onclick="setTheme('ocean')" data-theme-pill="ocean" class="px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-extrabold transition">Ocean</button>
+            <button type="button" onclick="setTheme('royal')" data-theme-pill="royal" class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-extrabold transition">Royal</button>
+            <button type="button" onclick="openWalletModal('add')" class="sm:hidden ml-1 px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-black shadow-sm">+ Add Funds</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- High-Graphics Interactive VFX Hero Section -->
+        <section class="theme-hero relative overflow-hidden text-white pt-12 pb-16 sm:pt-20 sm:pb-24">
+            <!-- Interactive Particle & Constellation VFX Canvas -->
+            <canvas id="hero-vfx-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-95"></canvas>
+
+            <!-- Luminous Theme-Adaptive Aurora Blobs -->
+            <div class="pointer-events-none absolute -top-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full blur-3xl aurora-blob" style="background: var(--blob-1);"></div>
+            <div class="pointer-events-none absolute top-1/4 -right-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full blur-3xl aurora-blob-delayed" style="background: var(--blob-2);"></div>
+            <div class="pointer-events-none absolute -bottom-24 left-1/3 w-72 sm:w-96 h-72 sm:h-96 rounded-full blur-3xl aurora-blob" style="background: var(--blob-3);"></div>
+
+            <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="max-w-3xl mx-auto text-center">
+                    <!-- Student-to-Student Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 shadow-lg text-white text-xs sm:text-sm font-bold mb-5">
+                        <span class="heart-beat text-rose-300">❤️</span>
+                        <span>By a Fellow B.Tech Student, Only for AITAM • 📍 Tekkali</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white">
+                        Skip the Xerox Queue.<br>
+                        <span class="text-gradient-vfx">Print Online</span> on Campus.
+                    </h1>
+
+                    <p class="mt-5 text-base sm:text-lg text-white/90 max-w-2xl mx-auto leading-relaxed">
+                        Crafted with love for all <strong>AITAM girls &amp; boys</strong> — from midnight lab records and assignments to crisp glossy passport photos. Add funds to your <strong class="text-amber-300">PrintHub Wallet</strong> and enjoy <strong class="text-emerald-300">100% Free Delivery</strong> inside campus in 1–2 days!
+                    </p>
+
+                    <!-- Clear Non-College-Member Student Note + Wallet Only Policy -->
+                    <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-2.5 max-w-2xl mx-auto">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-amber-400/15 border border-amber-300/40 backdrop-blur-md text-amber-100 text-xs font-medium text-left">
+                            <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span><strong>Student-run</strong> (not college staff) helping classmates save time.</span>
+                        </div>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-rose-500/20 border border-rose-300/40 backdrop-blur-md text-rose-100 text-xs font-extrabold">
+                            <span>🚫 No Cash on Delivery • 100% Website Wallet Pay</span>
+                        </div>
+                    </div>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5">
+                        <a href="#order-section" onclick="switchServiceTab('print')" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl theme-btn text-white font-extrabold shadow-xl flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                            </svg>
+                            Upload &amp; Print Documents
+                        </a>
+                        <button type="button" onclick="openWalletModal('add')" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-slate-950 font-black shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                            </svg>
+                            Add Wallet Funds (<span id="hero-wallet-balance">₹0</span>)
+                        </button>
+                        <a href="#order-section" onclick="switchServiceTab('photo')" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30 font-extrabold shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5 text-amber-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            Order Passport Photos
+                        </a>
+                    </div>
+
+                    <!-- Glassmorphic Campus Highlights -->
+                    <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto text-center">
+                        <div class="bg-white/12 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 hover:bg-white/20 transition">
+                            <div class="text-lg sm:text-xl font-black text-white">1–2 Days</div>
+                            <div class="text-[11px] sm:text-xs text-white/80 font-semibold mt-0.5">Min. Delivery Time</div>
+                        </div>
+                        <div class="bg-white/12 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 hover:bg-white/20 transition">
+                            <div class="text-lg sm:text-xl font-black text-emerald-300">FREE</div>
+                            <div class="text-[11px] sm:text-xs text-white/80 font-semibold mt-0.5">Campus Delivery</div>
+                        </div>
+                        <div class="bg-white/12 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 hover:bg-white/20 transition">
+                            <div class="text-lg sm:text-xl font-black text-amber-300">Wallet Only</div>
+                            <div class="text-[11px] sm:text-xs text-white/80 font-semibold mt-0.5">No Cash on Delivery</div>
+                        </div>
+                        <div class="bg-white/12 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 hover:bg-white/20 transition">
+                            <div class="text-lg sm:text-xl font-black text-cyan-300">100% Safe</div>
+                            <div class="text-[11px] sm:text-xs text-white/80 font-semibold mt-0.5">Files Auto-Deleted</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Heartfelt Fellow-Student Promise & Wallet Strip -->
+        <section class="py-9 theme-strip border-b">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-4">
+                <div class="bg-white/95 backdrop-blur-md rounded-3xl border theme-border shadow-md p-5 sm:p-7 flex flex-col md:flex-row items-center gap-5 text-center md:text-left">
+                    <div class="w-16 h-16 rounded-2xl theme-btn text-white flex items-center justify-center shrink-0 shadow-lg">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <span class="inline-block text-[11px] font-black uppercase tracking-wider theme-accent-text mb-1">A Warm Promise From a Fellow AITAM Student</span>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Prepaid PrintHub Wallet — Safe, Fast &amp; Zero Cash Hassle</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            I am <strong>not a college official or staff member</strong> — I’m a B.Tech student at <strong>ADITYA INSTITUTE OF TECHNOLOGY AND TECHNOLOGY (AITAM), 📍 Tekkali</strong> just like you. To keep deliveries fast and zero-confusion, <strong>all orders are paid exclusively via your Website Wallet (no Cash on Delivery)</strong>. Every PDF &amp; passport photo is kept <strong>100% private</strong> and deleted right after printing.
+                        </p>
+                    </div>
+                    <button type="button" onclick="openWalletModal('add')" class="shrink-0 w-full md:w-auto px-5 py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-black text-xs sm:text-sm transition shadow-sm">
+                        💼 Top Up Wallet<br>
+                        <span class="text-[11px] font-bold text-amber-700">Current: <span id="strip-wallet-balance">₹0</span></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transparent Rate Card Section -->
+        <section id="rates" class="py-12 sm:py-16 bg-white/85 border-b theme-border">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-block px-3 py-1 rounded-full theme-badge text-xs font-extrabold uppercase tracking-wider mb-2">Pocket-Friendly Pricing</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Simple Student Rate Card</h2>
+                    <p class="mt-2 text-slate-600 text-sm sm:text-base">Zero hidden fees. Pay quickly using your <strong>PrintHub Wallet</strong>. All document prints are on <strong>Standard A4 Paper (210 × 297 mm)</strong>.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Card 1: B&W Single / Back Side -->
+                    <div class="vfx-card rounded-3xl border-2 border-indigo-100 bg-gradient-to-b from-indigo-50/70 to-white p-6 flex flex-col justify-between hover:border-indigo-400">
+                        <div>
+                            <div class="inline-flex items-center px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-extrabold mb-4">📄 B&amp;W Print</div>
+                            <h3 class="text-lg font-extrabold text-slate-900">Online Back / Single Side</h3>
+                            <p class="text-xs text-slate-600 mt-1">Sharp black &amp; white laser print on one side of A4 paper.</p>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="text-4xl font-black text-indigo-600">₹2</span>
+                                <span class="text-xs font-bold text-slate-500">/ page</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="quickSelectPrint('bw_single')" class="mt-6 w-full py-2.5 rounded-2xl bg-indigo-100 hover:bg-indigo-600 text-indigo-700 hover:text-white font-extrabold text-sm transition">
+                            Select ₹2 Print
+                        </button>
+                    </div>
+
+                    <!-- Card 2: B&W Both Sides (Theme Highlighted) -->
+                    <div class="vfx-card rounded-3xl border-2 theme-border theme-surface p-6 flex flex-col justify-between relative shadow-md">
+                        <span class="absolute -top-3 right-4 px-3 py-0.5 rounded-full theme-btn text-white text-[10px] font-black uppercase tracking-wide shadow">Most Popular</span>
+                        <div>
+                            <div class="inline-flex items-center px-3 py-1 rounded-full theme-badge text-xs font-extrabold mb-4">📚 B&amp;W Duplex</div>
+                            <h3 class="text-lg font-extrabold text-slate-900">Online Both Sides</h3>
+                            <p class="text-xs text-slate-600 mt-1">Front &amp; back printing on one A4 sheet — best for notes &amp; PDFs.</p>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="text-4xl font-black theme-accent-text">₹5</span>
+                                <span class="text-xs font-bold text-slate-500">/ sheet (both sides)</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="quickSelectPrint('bw_both')" class="mt-6 w-full py-2.5 rounded-2xl theme-btn text-white font-extrabold text-sm shadow-sm">
+                            Select ₹5 Print
+                        </button>
+                    </div>
+
+                    <!-- Card 3: Colour Single Paper -->
+                    <div class="vfx-card rounded-3xl border-2 border-rose-100 bg-gradient-to-b from-rose-50/70 to-white p-6 flex flex-col justify-between hover:border-rose-400">
+                        <div>
+                            <div class="inline-flex items-center px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold mb-4">🎨 HD Colour • A4</div>
+                            <h3 class="text-lg font-extrabold text-slate-900">Colour Single Paper</h3>
+                            <p class="text-xs text-slate-600 mt-1">Vibrant HD colour print on A4 paper for lab cover pages, charts &amp; certificates.</p>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="text-4xl font-black text-rose-600">₹10</span>
+                                <span class="text-xs font-bold text-slate-500">/ A4 paper</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="quickSelectPrint('color_single')" class="mt-6 w-full py-2.5 rounded-2xl bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white font-extrabold text-sm transition">
+                            Select ₹10 Colour
+                        </button>
+                    </div>
+
+                    <!-- Card 4: Passport Size Photos -->
+                    <div class="vfx-card rounded-3xl border-2 border-emerald-100 bg-gradient-to-b from-emerald-50/70 to-white p-6 flex flex-col justify-between hover:border-emerald-400">
+                        <div>
+                            <div class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold mb-4">📸 Glossy Studio</div>
+                            <h3 class="text-lg font-extrabold text-slate-900">Passport Size Photos</h3>
+                            <p class="text-xs text-slate-600 mt-1">High-gloss photo paper cut neatly for exams, IDs &amp; scholarships.</p>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="text-4xl font-black text-emerald-600">₹4</span>
+                                <span class="text-xs font-bold text-slate-500">/ photo (8 pcs = ₹32)</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="switchServiceTab('photo'); document.getElementById('order-section').scrollIntoView({behavior:'smooth'});" class="mt-6 w-full py-2.5 rounded-2xl bg-emerald-100 hover:bg-emerald-600 text-emerald-700 hover:text-white font-extrabold text-sm transition">
+                            Order Photos
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Order Builder & Cart Section -->
+        <section id="order-section" class="py-12 sm:py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <!-- Left Column: Order Configurator (7 cols) -->
+                    <div class="lg:col-span-7 bg-white rounded-3xl border theme-border shadow-lg overflow-hidden">
+                        <!-- Service Tabs -->
+                        <div class="grid grid-cols-2 theme-surface p-1.5 gap-1.5 border-b theme-border">
+                            <button type="button" id="tab-print" onclick="switchServiceTab('print')" class="py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 bg-white theme-accent-text shadow-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                                Document Xerox / Print
+                            </button>
+                            <button type="button" id="tab-photo" onclick="switchServiceTab('photo')" class="py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                                Passport Size Photos
+                            </button>
+                        </div>
+
+                        <!-- TAB 1: Document Print Form -->
+                        <div id="panel-print" class="p-5 sm:p-7 space-y-6">
+                            <!-- File Upload Box -->
+                            <div>
+                                <label class="block text-sm font-extrabold text-slate-800 mb-2">1. Select Your Document (PDF / Word / Image)</label>
+                                <label for="doc-file-input" class="flex flex-col items-center justify-center w-full p-6 border-2 border-dashed theme-border rounded-2xl theme-surface cursor-pointer transition hover:brightness-95 text-center">
+                                    <div class="w-12 h-12 rounded-2xl bg-white theme-accent-text shadow-sm flex items-center justify-center mb-2">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                        </svg>
+                                    </div>
+                                    <span id="doc-file-name" class="text-sm font-extrabold text-slate-800">Tap to choose file (PDF, DOCX, JPG, PNG)</span>
+                                    <span class="text-xs text-slate-500 mt-1">Attach the same file in WhatsApp after placing your order • 100% private</span>
+                                    <input id="doc-file-input" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" class="hidden" onchange="handleDocFileChange(event)">
+                                </label>
+                            </div>
+
+                            <!-- Print Mode Selection -->
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <label class="block text-sm font-extrabold text-slate-800">2. Choose Print Type</label>
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full theme-badge text-[11px] font-extrabold">📄 Paper Size: Standard A4 (210 × 297 mm)</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="printType" value="bw_single" class="peer sr-only" checked onchange="updatePrintEstimate()">
+                                        <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50/80 transition">
+                                            <div class="text-xs font-bold text-slate-500">B&amp;W Single / Back</div>
+                                            <div class="text-lg font-black text-slate-900 mt-0.5">₹2 <span class="text-xs font-semibold text-slate-500">/ pg</span></div>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="printType" value="bw_both" class="peer sr-only" onchange="updatePrintEstimate()">
+                                        <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/80 transition">
+                                            <div class="text-xs font-bold text-slate-500">B&amp;W Both Sides</div>
+                                            <div class="text-lg font-black text-slate-900 mt-0.5">₹5 <span class="text-xs font-semibold text-slate-500">/ sheet</span></div>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="printType" value="color_single" class="peer sr-only" onchange="updatePrintEstimate()">
+                                        <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-rose-500 peer-checked:bg-rose-50/80 transition">
+                                            <div class="text-xs font-bold text-slate-500">Colour Single Paper</div>
+                                            <div class="text-lg font-black text-rose-600 mt-0.5">₹10 <span class="text-xs font-semibold text-slate-500">/ paper</span></div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Pages & Copies -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label for="doc-pages" class="block text-sm font-extrabold text-slate-800 mb-1.5">Pages / Sheets</label>
+                                    <input id="doc-pages" type="number" min="1" max="1000" value="10" oninput="updatePrintEstimate()" class="w-full px-4 py-3 rounded-xl border border-slate-300 theme-input outline-none font-extrabold text-slate-900">
+                                </div>
+                                <div>
+                                    <label for="doc-copies" class="block text-sm font-extrabold text-slate-800 mb-1.5">Copies</label>
+                                    <input id="doc-copies" type="number" min="1" max="100" value="1" oninput="updatePrintEstimate()" class="w-full px-4 py-3 rounded-xl border border-slate-300 theme-input outline-none font-extrabold text-slate-900">
+                                </div>
+                            </div>
+
+                            <!-- Optional Finishing -->
+                            <div>
+                                <label for="doc-binding" class="block text-sm font-extrabold text-slate-800 mb-1.5">3. Optional Binding / Finishing</label>
+                                <select id="doc-binding" onchange="updatePrintEstimate()" class="w-full px-4 py-3 rounded-xl border border-slate-300 theme-input outline-none font-bold text-slate-800 bg-white">
+                                    <option value="0">None / Normal Staple (Free)</option>
+                                    <option value="10">Transparent Cover (+₹10 per copy)</option>
+                                    <option value="30">Stick File (+₹30 per copy)</option>
+                                </select>
+                            </div>
+
+                            <!-- Live Print Cost Bar -->
+                            <div class="rounded-2xl theme-hero text-white p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                                <div>
+                                    <div class="text-xs text-white/80 font-bold uppercase tracking-wide">Estimated Item Cost</div>
+                                    <div id="print-live-price" class="text-3xl font-black text-emerald-300">₹20</div>
+                                    <div id="print-price-breakdown" class="text-xs text-white/80 mt-0.5">10 pages × ₹2 × 1 copy</div>
+                                </div>
+                                <button type="button" onclick="addPrintToCart(event)" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl theme-btn text-white font-extrabold shadow-md">
+                                    + Add Print to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: Passport Photo Form -->
+                        <div id="panel-photo" class="hidden p-5 sm:p-7 space-y-6">
+                            <!-- Photo Upload & Preview -->
+                            <div>
+                                <label class="block text-sm font-extrabold text-slate-800 mb-2">1. Upload Your Photo</label>
+                                <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl border-2 border-dashed theme-border theme-surface">
+                                    <div id="photo-preview-box" class="w-24 h-28 rounded-xl bg-white border theme-border flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                                        <span class="text-xs text-slate-400 font-bold text-center px-2">Photo Preview</span>
+                                    </div>
+                                    <div class="flex-1 text-center sm:text-left">
+                                        <label for="photo-file-input" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl theme-btn text-white font-extrabold text-xs sm:text-sm cursor-pointer shadow-sm">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                            </svg>
+                                            Choose Photo
+                                            <input id="photo-file-input" type="file" accept="image/*" class="hidden" onchange="handlePhotoFileChange(event)">
+                                        </label>
+                                        <p id="photo-file-name" class="text-xs text-slate-600 font-semibold mt-2">Clear front-facing selfie or portrait works great! Deleted right after printing.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pack Size -->
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <label class="block text-sm font-extrabold text-slate-800">2. Select Passport Photo Pack</label>
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-extrabold">📸 ₹4 per photo</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="photoPack" value="8|32" class="peer sr-only" checked onchange="updatePhotoEstimate()">
+                                        <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50/80 transition">
+                                            <div class="text-xs font-bold text-slate-500">8 Passport Photos</div>
+                                            <div class="text-lg font-black text-emerald-700 mt-0.5">₹32 <span class="text-[11px] font-semibold text-slate-500">(8 × ₹4)</span></div>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="photoPack" value="16|64" class="peer sr-only" onchange="updatePhotoEstimate()">
+                                        <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50/80 transition">
+                                            <div class="text-xs font-bold text-slate-500">16 Passport Photos</div>
+                                            <div class="text-lg font-black text-emerald-700 mt-0.5">₹64 <span class="text-[11px] font-semibold text-slate-500">(16 × ₹4)</span></div>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="photoPack" value="32|128" class="peer sr-only" onchange="updatePhotoEstimate()">
+                                        <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50/80 transition">
+                                            <div class="text-xs font-bold text-slate-500">32 Passport Photos</div>
+                                            <div class="text-lg font-black text-emerald-700 mt-0.5">₹128 <span class="text-[11px] font-semibold text-slate-500">(32 × ₹4)</span></div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Background Preference -->
+                            <div>
+                                <label for="photo-bg" class="block text-sm font-extrabold text-slate-800 mb-1.5">3. Background Colour Preference</label>
+                                <select id="photo-bg" class="w-full px-4 py-3 rounded-xl border border-slate-300 theme-input outline-none font-bold text-slate-800 bg-white">
+                                    <option value="Keep Original">Keep Original Background</option>
+                                    <option value="White Background">Plain White Background (Exams / ID)</option>
+                                    <option value="Light Blue Background">Light Blue Background (Standard)</option>
+                                </select>
+                            </div>
+
+                            <!-- Live Photo Cost Bar -->
+                            <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                                <div>
+                                    <div class="text-xs text-emerald-200 font-bold uppercase tracking-wide">Estimated Photo Pack</div>
+                                    <div id="photo-live-price" class="text-3xl font-black text-emerald-300">₹32</div>
+                                    <div id="photo-price-breakdown" class="text-xs text-white/80 mt-0.5">8 Glossy Passport Photos × ₹4 each</div>
+                                </div>
+                                <button type="button" onclick="addPhotoToCart(event)" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-white font-extrabold shadow-md transition">
+                                    + Add Photos to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Cart, Wallet Payment & AITAM Campus Checkout (5 cols) -->
+                    <div id="cart-panel" class="lg:col-span-5 bg-white rounded-3xl border theme-border shadow-lg p-5 sm:p-6 space-y-5">
+                        <!-- Cart Header -->
+                        <div class="flex items-center justify-between border-b theme-border pb-4">
+                            <div>
+                                <h3 class="text-lg font-black text-slate-900">Your Print Cart</h3>
+                                <p class="text-xs text-slate-500 font-semibold">📍 AITAM, Tekkali Campus Only</p>
+                            </div>
+                            <span id="cart-badge" class="px-3 py-1 rounded-full theme-badge text-xs font-extrabold">0 Items</span>
+                        </div>
+
+                        <!-- Live Website Wallet Card inside Checkout -->
+                        <div class="rounded-2xl theme-hero text-white p-4 shadow-md space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-[10px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1">
+                                        <span>💼 PrintHub Wallet</span>
+                                        <span class="px-1.5 py-0.5 rounded bg-rose-500/40 text-rose-100">NO COD</span>
+                                    </div>
+                                    <div id="cart-wallet-balance" class="text-2xl sm:text-3xl font-black text-white mt-0.5">₹0</div>
+                                </div>
+                                <div class="flex flex-col gap-1.5">
+                                    <button type="button" onclick="openWalletModal('add')" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition shadow">
+                                        + Add Funds
+                                    </button>
+                                    <button type="button" onclick="openWalletModal('history')" class="px-3.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-[10px] transition">
+                                        View History
+                                    </button>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-white/80 leading-snug">
+                                Orders are paid <strong>strictly from your Website Wallet</strong>. Cash on Delivery is not available.
+                            </p>
+                        </div>
+
+                        <!-- Cart Items List -->
+                        <div id="cart-items-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                            <div class="text-center py-6 px-4 rounded-2xl theme-surface border border-dashed theme-border">
+                                <p class="text-sm font-bold text-slate-700">Your cart is empty.</p>
+                                <p class="text-xs text-slate-500 mt-1">Add a document print or passport photos to begin!</p>
+                            </div>
+                        </div>
+
+                        <!-- Price Summary -->
+                        <div class="rounded-2xl theme-surface border theme-border p-4 space-y-2 text-sm">
+                            <div class="flex items-center justify-between text-slate-600 font-semibold">
+                                <span>Items Subtotal</span>
+                                <span id="cart-subtotal" class="font-extrabold text-slate-900">₹0</span>
+                            </div>
+                            <div class="flex items-center justify-between text-emerald-700 font-bold text-xs">
+                                <span>AITAM Campus Delivery (Min. 1–2 Days)</span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-black">FREE</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 border-t theme-border text-base font-black text-slate-900">
+                                <span>Total Payable (Wallet)</span>
+                                <span id="cart-total" class="text-xl theme-accent-text">₹0</span>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Wallet Balance Status / Shortfall Action Box -->
+                        <div id="wallet-checkout-status" class="rounded-2xl border p-3.5 text-xs space-y-2 bg-slate-50 border-slate-200 text-slate-700">
+                            <div class="font-extrabold">💳 Payment Method: PrintHub Wallet Only (No COD)</div>
+                            <p class="text-[11px] text-slate-500">Add print items to check your required wallet balance.</p>
+                        </div>
+
+                        <!-- Student Details & Campus Delivery Form -->
+                        <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)" class="space-y-3 pt-1">
+                            <h4 class="text-sm font-black text-slate-900">Student &amp; Campus Delivery Details</h4>
+
+                            <input id="student-name" type="text" required placeholder="Your Full Name *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold theme-input outline-none">
+
+                            <input id="student-roll" type="text" required placeholder="AITAM Roll No. (e.g. 23A51A0501) *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold uppercase theme-input outline-none">
+
+                            <select id="student-branch" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white theme-input outline-none">
+                                <option value="">Select Branch *</option>
+                                <option value="CSE">CSE</option>
+                                <option value="CSM (AI & ML)">CSM (AI &amp; ML)</option>
+                                <option value="CSD (Data Science)">CSD (Data Science)</option>
+                                <option value="IT">IT</option>
+                                <option value="ECE">ECE</option>
+                                <option value="EEE">EEE</option>
+                                <option value="Mechanical">Mechanical</option>
+                                <option value="Civil">Civil</option>
+                                <option value="MBA / Other">MBA / Other</option>
+                            </select>
+
+                            <input id="student-phone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-Digit Mobile / WhatsApp *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold theme-input outline-none">
+
+                            <select id="campus-spot" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white theme-input outline-none">
+                                <option value="">Select AITAM Campus Delivery Spot *</option>
+                                <option value="AITAM Main Gate">AITAM Main Gate</option>
+                                <option value="Central Library">Central Library</option>
+                                <option value="Campus Canteen">Campus Canteen</option>
+                                <option value="Academic Block A / B / C">Academic Block A / B / C</option>
+                                <option value="Boys Hostel Gate">Boys Hostel Gate</option>
+                                <option value="Girls Hostel Gate">Girls Hostel Gate</option>
+                            </select>
+
+                            <select id="delivery-window" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white theme-input outline-none">
+                                <option value="Next 1–2 Days (Lunch Break 12:30–2:00 PM)">Delivery: Next 1–2 Days (Lunch Break 12:30–2:00 PM)</option>
+                                <option value="Next 1–2 Days (Morning 9:30–12:30 PM)">Delivery: Next 1–2 Days (Morning 9:30–12:30 PM)</option>
+                                <option value="Next 1–2 Days (Afternoon 2:00–4:30 PM)">Delivery: Next 1–2 Days (Afternoon 2:00–4:30 PM)</option>
+                            </select>
+
+                            <!-- Locked Wallet-Only Payment Mode Badge (Replaces COD Dropdown) -->
+                            <div class="w-full px-3.5 py-2.5 rounded-xl border border-violet-200 bg-violet-50/80 text-xs font-bold text-violet-900 flex items-center justify-between">
+                                <span class="flex items-center gap-2">
+                                    <span>💼</span>
+                                    <span>Payment: <strong>Website Wallet Only</strong></span>
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-black">No COD</span>
+                            </div>
+
+                            <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer pt-1">
+                                <input id="campus-confirm" type="checkbox" required class="mt-0.5 rounded border-slate-300">
+                                <span>I confirm I am an <strong>AITAM, Tekkali student</strong>, understand this is a <strong>fellow-student initiative</strong>, and payment is <strong>100% via Website Wallet (no Cash on Delivery)</strong>.</span>
+                            </label>
+
+                            <button id="checkout-submit-btn" type="submit" class="w-full py-3.5 rounded-2xl theme-btn text-white font-black text-sm shadow-lg">
+                                Pay from Wallet &amp; Send on WhatsApp →
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fellow AITAM Student Love (Reviews) & Quick FAQ -->
+        <section id="faq" class="py-12 sm:py-16 bg-white/85 border-t theme-border">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
+                <!-- Campus Love Strip -->
+                <div>
+                    <div class="text-center max-w-xl mx-auto mb-8">
+                        <span class="inline-block px-3 py-1 rounded-full theme-badge text-xs font-extrabold uppercase tracking-wider mb-2">❤️ Loved by Classmates</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Why AITAM Students Love PrintHub</h2>
+                    </div>
+                    <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="rounded-3xl theme-surface border theme-border p-5 shadow-sm">
+                            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+                            <p class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">"Got my entire lab record and colour cover page delivered right near Girls Hostel gate for free. Saved me from standing in the hot sun!"</p>
+                            <div class="mt-4 text-xs font-extrabold theme-accent-text">— Sneha, 3rd Year CSE</div>
+                        </div>
+                        <div class="rounded-3xl theme-surface border theme-border p-5 shadow-sm">
+                            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+                            <p class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">"Added ₹100 to my PrintHub wallet once and ordered passport photos and notes without worrying about exact change at delivery."</p>
+                            <div class="mt-4 text-xs font-extrabold theme-accent-text">— Karthik, Final Year ECE</div>
+                        </div>
+                        <div class="rounded-3xl theme-surface border theme-border p-5 shadow-sm">
+                            <div class="text-amber-500 text-sm mb-2">★★★★★</div>
+                            <p class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">"Super friendly fellow student! Sent my notes PDF on WhatsApp at night and got neatly filed prints at the library during lunch break."</p>
+                            <div class="mt-4 text-xs font-extrabold theme-accent-text">— Divya, 2nd Year CSM</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive FAQ Accordion -->
+                <div class="max-w-3xl mx-auto">
+                    <h3 class="text-xl sm:text-2xl font-black text-slate-900 text-center mb-6">Frequently Asked Questions</h3>
+                    <div class="space-y-3">
+                        <details class="group rounded-2xl theme-surface border theme-border p-4 cursor-pointer" open>
+                            <summary class="flex items-center justify-between font-extrabold text-sm text-slate-900 list-none">
+                                <span>Is Cash on Delivery available? How do I pay?</span>
+                                <span class="theme-accent-text transition group-open:rotate-45 text-lg font-black">+</span>
+                            </summary>
+                            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed"><strong>No, Cash on Delivery is not available.</strong> All orders must be paid using your <strong>AITAM PrintHub Website Wallet</strong>. Simply tap <strong>Add Funds</strong>, transfer via UPI (PhonePe / GPay / Paytm: <strong>9381250578</strong>), enter your UTR/reference ID, and share the payment screenshot on WhatsApp for quick verification before printing.</p>
+                        </details>
+                        <details class="group rounded-2xl theme-surface border theme-border p-4 cursor-pointer">
+                            <summary class="flex items-center justify-between font-extrabold text-sm text-slate-900 list-none">
+                                <span>What happens to my unused wallet balance?</span>
+                                <span class="theme-accent-text transition group-open:rotate-45 text-lg font-black">+</span>
+                            </summary>
+                            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">Your balance stays saved in your browser's PrintHub Wallet for future Xerox orders, lab records, or passport photos! You can also view every credit and debit anytime in the <strong>Wallet History</strong> tab.</p>
+                        </details>
+                        <details class="group rounded-2xl theme-surface border theme-border p-4 cursor-pointer">
+                            <summary class="flex items-center justify-between font-extrabold text-sm text-slate-900 list-none">
+                                <span>Are my photos and PDF documents kept private?</span>
+                                <span class="theme-accent-text transition group-open:rotate-45 text-lg font-black">+</span>
+                            </summary>
+                            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">Yes, 100%! Every photo and document you send on WhatsApp is printed carefully and permanently deleted right after delivery.</p>
+                        </details>
+                        <details class="group rounded-2xl theme-surface border theme-border p-4 cursor-pointer">
+                            <summary class="flex items-center justify-between font-extrabold text-sm text-slate-900 list-none">
+                                <span>How long does free campus delivery take?</span>
+                                <span class="theme-accent-text transition group-open:rotate-45 text-lg font-black">+</span>
+                            </summary>
+                            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">Minimum delivery time is <strong>1–2 days</strong>, and delivery inside AITAM campus (Gate, Library, Canteen, Blocks, Hostels) is completely <strong>FREE</strong>.</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works & Helpline Footer -->
+        <section id="how-it-works" class="theme-hero text-white/90 py-14 relative overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+                <div class="text-center max-w-xl mx-auto mb-10">
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">How It Works in 3 Easy Steps</h2>
+                    <p class="text-sm text-white/75 mt-2">Wallet-only checkout for fast, zero-cash campus delivery.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 p-6">
+                        <div class="w-10 h-10 rounded-xl bg-amber-400/25 text-amber-200 font-black flex items-center justify-center mb-3">1</div>
+                        <h3 class="font-extrabold text-white text-base">Add Funds to Your Wallet</h3>
+                        <p class="text-xs sm:text-sm text-white/80 mt-1.5">Top up your PrintHub Wallet via UPI (<strong>9381250578</strong>). No Cash on Delivery is accepted.</p>
+                    </div>
+                    <div class="rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 p-6">
+                        <div class="w-10 h-10 rounded-xl bg-white/20 text-white font-black flex items-center justify-center mb-3">2</div>
+                        <h3 class="font-extrabold text-white text-base">Pay with Wallet &amp; Send Files</h3>
+                        <p class="text-xs sm:text-sm text-white/80 mt-1.5">Select prints or photos, pay instantly from your wallet balance, and attach your PDF/photo on WhatsApp.</p>
+                    </div>
+                    <div class="rounded-3xl bg-white/10 backdrop-blur-md border border-white/15 p-6">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-400/25 text-emerald-200 font-black flex items-center justify-center mb-3">3</div>
+                        <h3 class="font-extrabold text-white text-base">Free Campus Delivery</h3>
+                        <p class="text-xs sm:text-sm text-white/80 mt-1.5">Just collect your neat prints at your chosen AITAM campus spot in 1–2 days — delivery is 100% FREE.</p>
+                    </div>
+                </div>
+
+                <!-- Helpline Banner -->
+                <div class="mt-10 rounded-3xl bg-white/12 backdrop-blur-md border border-white/20 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5">
+                    <div>
+                        <span class="text-xs font-black uppercase tracking-wider text-amber-300">Student Helpline &amp; Wallet Verification</span>
+                        <h3 class="text-xl sm:text-2xl font-black text-white mt-1">Need Help? Call or WhatsApp 9381250578</h3>
+                        <p class="text-xs sm:text-sm text-white/85 mt-1">Exclusively for students of <strong>ADITYA INSTITUTE OF TECHNOLOGY AND TECHNOLOGY (AITAM), 📍 Tekkali</strong>.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="tel:9381250578" class="px-5 py-3 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 font-black text-sm shadow transition">
+                            📞 Call Helpline
+                        </a>
+                        <a href="https://wa.me/919381250578?text=Hi%20AITAM%20PrintHub%2C%20I%20have%20a%20question%20about%20wallet%20funds%20%2F%20printing." target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-sm shadow transition">
+                            💬 WhatsApp Support
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Star Rating & Student Feedback Box -->
+                <div id="feedback" class="mt-8 rounded-3xl bg-white/12 backdrop-blur-md border border-white/20 p-6 sm:p-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-5 text-center lg:text-left">
+                            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-black uppercase tracking-wider mb-2">⭐ Rate Your Experience</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-white">Share Your Star Rating &amp; Feedback</h3>
+                            <p class="text-xs sm:text-sm text-white/80 mt-1.5 leading-relaxed">
+                                Used AITAM PrintHub? Tap a star below to rate our print quality, passport photos, wallet checkout, and free campus delivery!
+                            </p>
+                            <div class="mt-4 inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/10 border border-white/15">
+                                <span class="text-amber-300 text-base">★★★★★</span>
+                                <span id="avg-rating-text" class="text-xs sm:text-sm font-extrabold text-white">5.0 / 5.0</span>
+                                <span id="total-ratings-count" class="text-[11px] text-white/75 font-semibold">(3 reviews)</span>
+                            </div>
+                        </div>
+
+                        <form id="feedback-form" onsubmit="handleFeedbackSubmit(event)" class="lg:col-span-7 space-y-3.5">
+                            <!-- Clickable 1-5 Star Selector (Starts Empty) -->
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white/10 border border-white/15 rounded-2xl px-4 py-3">
+                                <div class="flex items-center justify-center sm:justify-start gap-1.5" onmouseleave="resetFeedbackHover()">
+                                    <button type="button" data-star="1" onclick="setFeedbackRating(1)" onmouseenter="hoverFeedbackRating(1)" aria-label="1 Star" class="feedback-star text-2xl sm:text-3xl text-white/35 transition transform hover:scale-125 focus:outline-none">☆</button>
+                                    <button type="button" data-star="2" onclick="setFeedbackRating(2)" onmouseenter="hoverFeedbackRating(2)" aria-label="2 Stars" class="feedback-star text-2xl sm:text-3xl text-white/35 transition transform hover:scale-125 focus:outline-none">☆</button>
+                                    <button type="button" data-star="3" onclick="setFeedbackRating(3)" onmouseenter="hoverFeedbackRating(3)" aria-label="3 Stars" class="feedback-star text-2xl sm:text-3xl text-white/35 transition transform hover:scale-125 focus:outline-none">☆</button>
+                                    <button type="button" data-star="4" onclick="setFeedbackRating(4)" onmouseenter="hoverFeedbackRating(4)" aria-label="4 Stars" class="feedback-star text-2xl sm:text-3xl text-white/35 transition transform hover:scale-125 focus:outline-none">☆</button>
+                                    <button type="button" data-star="5" onclick="setFeedbackRating(5)" onmouseenter="hoverFeedbackRating(5)" aria-label="5 Stars" class="feedback-star text-2xl sm:text-3xl text-white/35 transition transform hover:scale-125 focus:outline-none">☆</button>
+                                </div>
+                                <span id="star-rating-label" class="text-xs font-extrabold text-amber-200 text-center sm:text-right">Tap a star to rate ⭐</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input id="fb-name" type="text" required placeholder="Your Name (e.g. Sai, Priya) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 text-slate-900 placeholder-slate-400 text-sm font-semibold outline-none focus:ring-2 focus:ring-amber-300">
+                                <input id="fb-branch" type="text" required placeholder="Year &amp; Branch (e.g. 2nd Year CSE) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 text-slate-900 placeholder-slate-400 text-sm font-semibold outline-none focus:ring-2 focus:ring-amber-300">
+                            </div>
+
+                            <textarea id="fb-message" rows="2" required placeholder="Write a quick review or suggestion for AITAM PrintHub... *" class="w-full px-3.5 py-2.5 rounded-xl bg-white/95 text-slate-900 placeholder-slate-400 text-sm font-semibold outline-none focus:ring-2 focus:ring-amber-300 resize-none"></textarea>
+
+                            <div class="flex flex-col sm:flex-row items-center gap-3">
+                                <button type="submit" class="w-full sm:w-auto flex-1 py-3 px-5 rounded-2xl theme-btn text-white font-black text-sm shadow-lg">
+                                    ⭐ Submit Star Feedback
+                                </button>
+                                <button type="button" onclick="sendFeedbackOnWhatsApp()" class="w-full sm:w-auto py-3 px-4 rounded-2xl bg-emerald-500/90 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm transition">
+                                    💬 Also Send on WhatsApp
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Footer Disclaimer -->
+                <div class="mt-8 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/75">
+                    <p>© 2026 <strong class="text-white">AITAM PrintHub</strong> — Independent Student Initiative by a fellow B.Tech student of ADITYA INSTITUTE OF TECHNOLOGY AND TECHNOLOGY (AITAM), 📍 Tekkali. <em>Not affiliated with official college management or staff. Wallet Pay Only • No COD.</em></p>
+                    <p class="text-amber-300 font-bold shrink-0">Helpline: 9381250578 • 📍 Tekkali Campus Only</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Quick WhatsApp Button -->
+    <a href="https://wa.me/919381250578?text=Hi%20AITAM%20PrintHub%2C%20I%20want%20to%20order%20prints%20%2F%20add%20wallet%20funds!" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-emerald-600/30 transition transform hover:scale-105">
+        <span>💬</span>
+        <span class="hidden sm:inline">WhatsApp 9381250578</span>
+    </a>
+
+    <!-- WEBSITE WALLET & ADD FUNDS MODAL -->
+    <div id="wallet-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="handleWalletBackdropClick(event)">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden animate-slide-up border theme-border max-h-[92vh] flex flex-col">
+            <!-- Wallet Modal Header -->
+            <div class="theme-hero text-white p-5 sm:p-6 shrink-0">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-black uppercase tracking-wider mb-1.5">
+                            💼 AITAM PrintHub Wallet • No COD
+                        </div>
+                        <div class="text-xs text-white/75 font-semibold">Available Wallet Balance</div>
+                        <div id="wallet-modal-balance" class="text-4xl font-black text-white mt-0.5">₹0</div>
+                    </div>
+                    <button type="button" onclick="closeWalletModal()" aria-label="Close Wallet Modal" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-black text-lg flex items-center justify-center transition">
+                        ×
+                    </button>
+                </div>
+
+                <!-- Add Funds / History Tabs -->
+                <div class="grid grid-cols-2 gap-1.5 bg-white/10 p-1 rounded-2xl mt-4">
+                    <button type="button" id="wallet-tab-add" onclick="switchWalletTab('add')" class="py-2 rounded-xl text-xs font-black bg-white text-slate-900 shadow-sm transition">
+                        + Add Funds
+                    </button>
+                    <button type="button" id="wallet-tab-history" onclick="switchWalletTab('history')" class="py-2 rounded-xl text-xs font-bold text-white/85 hover:text-white transition">
+                        History (<span id="wallet-txn-count">0</span>)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Modal Body -->
+            <div class="p-5 sm:p-6 overflow-y-auto flex-1">
+                <!-- TAB 1: Add Funds Form -->
+                <div id="wallet-panel-add" class="space-y-4">
+                    <!-- Quick Amount Pills -->
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-700 mb-2">Select Quick Amount</label>
+                        <div class="grid grid-cols-5 gap-1.5">
+                            <button type="button" onclick="setQuickTopupAmount(20)" class="py-2 rounded-xl theme-surface border theme-border text-xs font-black text-slate-800 hover:brightness-95 transition">₹20</button>
+                            <button type="button" onclick="setQuickTopupAmount(50)" class="py-2 rounded-xl theme-surface border theme-border text-xs font-black text-slate-800 hover:brightness-95 transition">₹50</button>
+                            <button type="button" onclick="setQuickTopupAmount(100)" class="py-2 rounded-xl theme-surface border theme-border text-xs font-black text-slate-800 hover:brightness-95 transition">₹100</button>
+                            <button type="button" onclick="setQuickTopupAmount(200)" class="py-2 rounded-xl theme-surface border theme-border text-xs font-black text-slate-800 hover:brightness-95 transition">₹200</button>
+                            <button type="button" onclick="setQuickTopupAmount(500)" class="py-2 rounded-xl theme-surface border theme-border text-xs font-black text-slate-800 hover:brightness-95 transition">₹500</button>
+                        </div>
+                    </div>
+
+                    <form id="add-funds-form" onsubmit="handleAddFundsSubmit(event)" class="space-y-3.5">
+                        <div>
+                            <label for="wallet-topup-amount" class="block text-xs font-extrabold text-slate-700 mb-1">Enter Amount to Add (₹1 – ₹10,000) *</label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg font-black text-slate-500">₹</span>
+                                <input id="wallet-topup-amount" type="number" min="1" max="10000" step="1" value="100" required oninput="updateTopupButtonLabel()" class="w-full pl-9 pr-4 py-3 rounded-xl border border-slate-300 theme-input outline-none font-black text-slate-900 text-lg">
+                            </div>
+                        </div>
+
+                        <!-- UPI Payment Instruction Card -->
+                        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 space-y-2 text-xs text-emerald-950">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-black text-emerald-800">Step 1: Pay via UPI App</span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-900 text-[10px] font-black">PhonePe / GPay / Paytm</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 bg-white rounded-xl border border-emerald-200 px-3 py-2">
+                                <div>
+                                    <div class="text-[10px] font-bold text-slate-500">Official Helpline UPI Number</div>
+                                    <div class="text-sm font-black text-slate-900 tracking-wide">9381250578</div>
+                                </div>
+                                <button type="button" onclick="copyUpiNumber()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] transition shrink-0">
+                                    Copy No.
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-emerald-800 leading-relaxed">
+                                Transfer the exact amount to <strong>9381250578</strong>. Keep your screenshot ready to share on WhatsApp for quick student-admin verification before printing!
+                            </p>
+                        </div>
+
+                        <!-- Optional UTR / Reference ID -->
+                        <div>
+                            <label for="wallet-utr-input" class="block text-xs font-extrabold text-slate-700 mb-1">UPI Reference / UTR ID <span class="text-slate-400 font-semibold">(Recommended for fast verification)</span></label>
+                            <input id="wallet-utr-input" type="text" maxlength="32" placeholder="e.g. 436218901234" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold theme-input outline-none">
+                        </div>
+
+                        <label class="flex items-start gap-2 text-[11px] text-slate-600 cursor-pointer">
+                            <input id="wallet-verify-confirm" type="checkbox" required class="mt-0.5 rounded border-slate-300">
+                            <span>I will send (or have sent) the UPI payment proof screenshot to <strong>9381250578</strong> on WhatsApp so the admin can verify my wallet credit before printing.</span>
+                        </label>
+
+                        <button id="wallet-add-submit-btn" type="submit" class="w-full py-3.5 rounded-2xl theme-btn text-white font-black text-sm shadow-lg">
+                            + Add ₹100 to PrintHub Wallet
+                        </button>
+                    </form>
+
+                    <!-- Post-Topup Success & WhatsApp Receipt Prompt -->
+                    <div id="wallet-topup-success" class="hidden rounded-2xl bg-emerald-50 border border-emerald-300 p-4 text-center space-y-2.5 animate-slide-up">
+                        <div class="text-2xl">🎉</div>
+                        <div id="wallet-topup-success-text" class="text-sm font-black text-emerald-900">₹100 Added to Your Wallet!</div>
+                        <p class="text-[11px] text-emerald-800">Send your payment screenshot / UTR on WhatsApp now so it is verified quickly when your print order arrives.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <a id="wallet-receipt-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition flex items-center justify-center gap-1">
+                                💬 Send Proof on WA
+                            </a>
+                            <button type="button" onclick="closeWalletModal()" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition">
+                                Done — Go to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Transaction History -->
+                <div id="wallet-panel-history" class="hidden space-y-3">
+                    <div id="wallet-history-list" class="space-y-2.5">
+                        <div class="text-center py-8 px-4 rounded-2xl theme-surface border border-dashed theme-border">
+                            <p class="text-sm font-bold text-slate-700">No wallet transactions yet.</p>
+                            <p class="text-xs text-slate-500 mt-1">Add funds to start placing wallet-only orders!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal (2-Step Security Check) -->
+    <div id="order-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-4 animate-slide-up border theme-border">
+            <div class="text-center">
+                <div id="modal-status-icon" class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3 transition">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                </div>
+                <h3 id="modal-heading" class="text-xl font-black text-slate-900">1 Step Left to Complete!</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Token: <strong id="modal-token" class="theme-accent-text">AITAM-0000</strong> • Wallet Pay (No COD)</p>
+            </div>
+
+            <!-- Security & 2-Step Verification Banner -->
+            <div id="modal-security-box" class="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 space-y-1.5">
+                <div class="flex items-center gap-1.5 font-extrabold">
+                    <span>🔒</span>
+                    <span id="modal-security-title">Security Check: Send on WhatsApp &amp; Attach Files First</span>
+                </div>
+                <p id="modal-security-desc" class="text-[11px] text-amber-800 leading-relaxed">
+                    Your wallet balance will be <strong>deducted only when you finish</strong> after sending the order &amp; files on WhatsApp. Files stay 100% private &amp; auto-deleted after printing.
+                </p>
+            </div>
+
+            <div id="modal-summary" class="rounded-2xl theme-surface border theme-border p-3.5 text-xs text-slate-700 whitespace-pre-line max-h-44 overflow-y-auto font-medium"></div>
+
+            <div class="space-y-2.5">
+                <a id="modal-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" onclick="markWhatsAppSent()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-md transition">
+                    💬 Step 1: Send on WhatsApp &amp; Attach Files
+                </a>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="copyOrderSummary()" class="py-2.5 rounded-xl theme-surface hover:brightness-95 text-slate-800 font-bold text-xs transition border theme-border">
+                        Copy Order Text
+                    </button>
+                    <button id="modal-done-btn" type="button" onclick="completeOrderModal(event)" class="py-2.5 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs transition cursor-not-allowed">
+                        🔒 Done (Locked)
+                    </button>
+                </div>
+                <button type="button" onclick="cancelOrderModal()" class="w-full pt-1 text-[11px] font-bold text-slate-400 hover:text-slate-600 transition">
+                    ← Cancel (No Wallet Deduction)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs sm:max-w-sm"></div>
+
+    <!-- Application Logic, Wallet Engine, Theme Switcher & Interactive VFX -->
+    <script>
+        // Official AITAM PrintHub WhatsApp, Helpline & UPI number (with country code 91 for WA)
+        const SHOP_WHATSAPP_NUMBER = "919381250578";
+        const SHOP_UPI_NUMBER = "9381250578";
+
+        // localStorage Keys for persistent wallet balance, transaction log, and feedback
+        const STORAGE_WALLET_BAL = "aitam_printhub_wallet_balance";
+        const STORAGE_WALLET_TXN = "aitam_printhub_wallet_txns";
+        const STORAGE_FEEDBACK   = "aitam_printhub_feedback";
+
+        // Exact student pricing
+        const PRINT_RATES = {
+            bw_single: { label: "B&W Single / Back Side", rate: 2, unit: "page" },
+            bw_both: { label: "B&W Both Sides", rate: 5, unit: "sheet" },
+            color_single: { label: "Colour Single Paper", rate: 10, unit: "paper" }
+        };
+
+        // Fixed per-photo rate for balanced passport photo packs
+        const PHOTO_UNIT_RATE = 4;
+
+        // Theme-matched VFX particle & sparkle palettes
+        const THEME_PARTICLE_COLORS = {
+            aurora: ["rgba(196, 181, 253, 0.9)", "rgba(244, 114, 182, 0.9)", "rgba(103, 232, 249, 0.9)", "rgba(253, 224, 71, 0.85)"],
+            sunset: ["rgba(251, 113, 133, 0.9)", "rgba(251, 146, 60, 0.9)", "rgba(253, 224, 71, 0.9)", "rgba(244, 114, 182, 0.85)"],
+            ocean:  ["rgba(56, 189, 248, 0.9)", "rgba(45, 212, 191, 0.9)", "rgba(129, 140, 248, 0.9)", "rgba(167, 243, 208, 0.85)"],
+            royal:  ["rgba(216, 180, 254, 0.9)", "rgba(251, 191, 36, 0.9)", "rgba(244, 114, 182, 0.9)", "rgba(254, 240, 138, 0.85)"]
+        };
+
+        const THEME_SPARKLE_COLORS = {
+            aurora: ["#7c3aed", "#ec4899", "#06b6d4", "#f59e0b"],
+            sunset: ["#e11d48", "#f97316", "#facc15", "#fb7185"],
+            ocean:  ["#0284c7", "#0d9488", "#38bdf8", "#10b981"],
+            royal:  ["#9333ea", "#f59e0b", "#db2777", "#fde047"]
+        };
+
+        let currentTheme = "aurora";
+        let cart = [];
+        let selectedDocFileName = "";
+        let selectedPhotoFileName = "";
+        let latestOrderMessage = "";
+        let pendingOrderToken = "";
+        let pendingOrderTotal = 0;
+        let pendingOrderItemCount = 0;
+        let whatsappOrderSent = false;
+        let heroParticles = [];
+        let selectedFeedbackStars = 0;
+
+        // Wallet state (persisted in localStorage)
+        let walletBalance = 0;
+        let walletTransactions = [];
+
+        // Star rating labels and baseline review scores
+        const STAR_LABELS = [
+            "Tap a star to rate ⭐",
+            "1 Star — Needs Improvement",
+            "2 Stars — Fair",
+            "3 Stars — Good Service",
+            "4 Stars — Very Good!",
+            "5 Stars — Awesome! Loved it ❤️"
+        ];
+        let savedRatingsList = [5, 5, 5];
+
+        /* =====================================================================
+           WALLET SYSTEM (Add Funds, Balance Sync, Shortfall Check, History)
+        ===================================================================== */
+
+        /**
+         * Loads wallet balance and transaction log safely from localStorage.
+         */
+        function loadWalletState() {
+            try {
+                const rawBal = parseInt(localStorage.getItem(STORAGE_WALLET_BAL), 10);
+                walletBalance = (!isNaN(rawBal) && rawBal >= 0) ? rawBal : 0;
+
+                const rawTxns = JSON.parse(localStorage.getItem(STORAGE_WALLET_TXN) || "[]");
+                walletTransactions = Array.isArray(rawTxns) ? rawTxns : [];
+            } catch (err) {
+                walletBalance = 0;
+                walletTransactions = [];
+            }
+            updateWalletDisplays();
+        }
+
+        /**
+         * Persists wallet balance and transaction history safely to localStorage.
+         */
+        function saveWalletState() {
+            try {
+                localStorage.setItem(STORAGE_WALLET_BAL, String(walletBalance));
+                localStorage.setItem(STORAGE_WALLET_TXN, JSON.stringify(walletTransactions.slice(0, 60)));
+            } catch (err) {
+                // Ignore storage quota or sandbox iframe errors
+            }
+        }
+
+        /**
+         * Formats current date & time concisely for transaction logs.
+         */
+        function formatTxnTimestamp() {
+            try {
+                return new Date().toLocaleString("en-IN", {
+                    day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"
+                });
+            } catch (err) {
+                return new Date().toISOString().slice(0, 16).replace("T", " ");
+            }
+        }
+
+        /**
+         * Updates all wallet balance badges, history count, and checkout readiness banner.
+         */
+        function updateWalletDisplays() {
+            const balanceText = `₹${walletBalance}`;
+            const ids = [
+                "nav-wallet-balance",
+                "hero-wallet-balance",
+                "strip-wallet-balance",
+                "cart-wallet-balance",
+                "wallet-modal-balance"
+            ];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = balanceText;
+            });
+
+            const countEl = document.getElementById("wallet-txn-count");
+            if (countEl) countEl.textContent = String(walletTransactions.length);
+
+            renderWalletCheckoutStatus();
+            renderWalletHistory();
+        }
+
+        /**
+         * Renders the live Wallet balance check box and button state inside the Cart panel.
+         */
+        function renderWalletCheckoutStatus() {
+            const box = document.getElementById("wallet-checkout-status");
+            const submitBtn = document.getElementById("checkout-submit-btn");
+            if (!box || !submitBtn) return;
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+            if (cart.length === 0) {
+                box.className = "rounded-2xl border p-3.5 text-xs space-y-1.5 bg-slate-50 border-slate-200 text-slate-700";
+                box.innerHTML = `
+                    <div class="font-extrabold flex items-center justify-between">
+                        <span>💳 Website Wallet Only</span>
+                        <span class="text-[10px] font-black text-rose-600 uppercase">No Cash on Delivery</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500">Current Balance: <strong>₹${walletBalance}</strong>. Add items to see exact payable amount.</p>
+                `;
+                submitBtn.textContent = "Pay from Wallet & Send on WhatsApp →";
+                return;
+            }
+
+            if (walletBalance >= total) {
+                const remaining = walletBalance - total;
+                box.className = "rounded-2xl border p-3.5 text-xs space-y-1.5 bg-emerald-50 border-emerald-200 text-emerald-900";
+                box.innerHTML = `
+                    <div class="font-black flex items-center justify-between">
+                        <span>✅ Sufficient Wallet Balance</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-900">Ready</span>
+                    </div>
+                    <p class="text-[11px] text-emerald-800">
+                        Wallet: <strong>₹${walletBalance}</strong> − Order: <strong>₹${total}</strong> = <strong>₹${remaining} remaining</strong> after checkout.
+                    </p>
+                `;
+                submitBtn.textContent = `Pay ₹${total} from Wallet & Send on WhatsApp →`;
+            } else {
+                const shortfall = total - walletBalance;
+                box.className = "rounded-2xl border p-3.5 text-xs space-y-2.5 bg-rose-50 border-rose-200 text-rose-900";
+                box.innerHTML = `
+                    <div class="font-black flex items-center justify-between">
+                        <span>⚠️ Low Wallet Balance (No COD)</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-200 text-rose-900">Short by ₹${shortfall}</span>
+                    </div>
+                    <p class="text-[11px] text-rose-800">
+                        Your cart is <strong>₹${total}</strong>, but your wallet has <strong>₹${walletBalance}</strong>. Add at least <strong>₹${shortfall}</strong> to place this order.
+                    </p>
+                    <button type="button" onclick="openWalletModal('add', ${shortfall})" class="w-full py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition shadow-sm">
+                        + Add ₹${shortfall} to Wallet Now
+                    </button>
+                `;
+                submitBtn.textContent = `Add ₹${shortfall} Funds to Checkout →`;
+            }
+        }
+
+        /**
+         * Opens the Wallet modal on the specified tab and optionally prefills a top-up amount.
+         */
+        function openWalletModal(tab = "add", prefillAmount = null) {
+            const modal = document.getElementById("wallet-modal");
+            const successBox = document.getElementById("wallet-topup-success");
+            const form = document.getElementById("add-funds-form");
+
+            if (successBox) successBox.classList.add("hidden");
+            if (form) form.classList.remove("hidden");
+
+            if (prefillAmount !== null && prefillAmount > 0) {
+                const input = document.getElementById("wallet-topup-amount");
+                if (input) input.value = String(Math.ceil(prefillAmount));
+            }
+            updateTopupButtonLabel();
+            switchWalletTab(tab);
+            modal.classList.remove("hidden");
+        }
+
+        /**
+         * Closes the Wallet modal gracefully.
+         */
+        function closeWalletModal() {
+            document.getElementById("wallet-modal").classList.add("hidden");
+        }
+
+        /**
+         * Closes the Wallet modal when clicking directly on the dark backdrop.
+         */
+        function handleWalletBackdropClick(event) {
+            if (event.target && event.target.id === "wallet-modal") {
+                closeWalletModal();
+            }
+        }
+
+        /**
+         * Switches between Add Funds and Transaction History inside the Wallet modal.
+         */
+        function switchWalletTab(tab) {
+            const addTab = document.getElementById("wallet-tab-add");
+            const histTab = document.getElementById("wallet-tab-history");
+            const addPanel = document.getElementById("wallet-panel-add");
+            const histPanel = document.getElementById("wallet-panel-history");
+
+            if (tab === "add") {
+                addPanel.classList.remove("hidden");
+                histPanel.classList.add("hidden");
+                addTab.className = "py-2 rounded-xl text-xs font-black bg-white text-slate-900 shadow-sm transition";
+                histTab.className = "py-2 rounded-xl text-xs font-bold text-white/85 hover:text-white transition";
+            } else {
+                histPanel.classList.remove("hidden");
+                addPanel.classList.add("hidden");
+                histTab.className = "py-2 rounded-xl text-xs font-black bg-white text-slate-900 shadow-sm transition";
+                addTab.className = "py-2 rounded-xl text-xs font-bold text-white/85 hover:text-white transition";
+                renderWalletHistory();
+            }
+        }
+
+        /**
+         * Sets a quick preset amount in the Add Funds input box.
+         */
+        function setQuickTopupAmount(amount) {
+            const input = document.getElementById("wallet-topup-amount");
+            if (input) {
+                input.value = String(amount);
+                updateTopupButtonLabel();
+            }
+        }
+
+        /**
+         * Syncs the Add Funds submit button label with the entered integer amount.
+         */
+        function updateTopupButtonLabel() {
+            const input = document.getElementById("wallet-topup-amount");
+            const btn = document.getElementById("wallet-add-submit-btn");
+            if (!input || !btn) return;
+            const amt = parseInt(input.value, 10);
+            if (!isNaN(amt) && amt >= 1) {
+                btn.textContent = `+ Add ₹${amt} to PrintHub Wallet`;
+            } else {
+                btn.textContent = "+ Add Funds to PrintHub Wallet";
+            }
+        }
+
+        /**
+         * Copies the shop UPI number safely using execCommand for iframe compatibility.
+         */
+        function copyUpiNumber() {
+            const temp = document.createElement("textarea");
+            temp.value = SHOP_UPI_NUMBER;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand("copy");
+                showToast(`UPI Number ${SHOP_UPI_NUMBER} copied!`);
+            } catch (err) {
+                showToast(`Please copy UPI number manually: ${SHOP_UPI_NUMBER}`, "error");
+            }
+            document.body.removeChild(temp);
+        }
+
+        /**
+         * Validates and credits funds into the student's PrintHub Website Wallet.
+         */
+        function handleAddFundsSubmit(event) {
+            event.preventDefault();
+            const rawVal = document.getElementById("wallet-topup-amount").value.trim();
+            const numericVal = Number(rawVal);
+
+            if (!Number.isInteger(numericVal) || numericVal < 1 || numericVal > 10000) {
+                showToast("Please enter a valid whole rupee amount between ₹1 and ₹10,000.", "error");
+                return;
+            }
+
+            const utr = document.getElementById("wallet-utr-input").value.trim();
+            const amount = numericVal;
+
+            walletBalance += amount;
+            const refCode = utr ? `UTR: ${utr}` : "Self-Reported UPI (Verify on WA)";
+            const txnId = `TOPUP-${Math.floor(10000 + Math.random() * 90000)}`;
+
+            walletTransactions.unshift({
+                id: txnId,
+                type: "credit",
+                amount: amount,
+                note: "Wallet Funds Added via UPI",
+                ref: refCode,
+                date: formatTxnTimestamp()
+            });
+
+            saveWalletState();
+            updateWalletDisplays();
+
+            // Build prefilled WhatsApp proof message
+            const waText =
+`💼 *AITAM PRINTHUB WALLET TOP-UP*
+Ref ID: *${txnId}*
+Amount Added: *₹${amount}*
+New Wallet Balance: *₹${walletBalance}*
+UPI / UTR: ${utr || "(Attached screenshot below)"}
+(Please verify my payment screenshot so my print orders proceed smoothly!)`;
+
+            document.getElementById("wallet-receipt-wa-link").href = `https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+            document.getElementById("wallet-topup-success-text").textContent = `₹${amount} Added! New Balance: ₹${walletBalance}`;
+            document.getElementById("add-funds-form").classList.add("hidden");
+            document.getElementById("wallet-topup-success").classList.remove("hidden");
+
+            document.getElementById("wallet-utr-input").value = "";
+            document.getElementById("wallet-verify-confirm").checked = false;
+
+            triggerSparkleBurst(event);
+            showToast(`₹${amount} added to your PrintHub Wallet! Balance: ₹${walletBalance}`);
+        }
+
+        /**
+         * Renders the wallet credit/debit history list cleanly inside the History tab.
+         */
+        function renderWalletHistory() {
+            const container = document.getElementById("wallet-history-list");
+            if (!container) return;
+
+            if (walletTransactions.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl theme-surface border border-dashed theme-border">
+                        <p class="text-sm font-bold text-slate-700">No wallet transactions yet.</p>
+                        <p class="text-xs text-slate-500 mt-1">Add funds to start placing wallet-only orders!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = walletTransactions.map(txn => {
+                const isCredit = txn.type === "credit";
+                const badgeClass = isCredit
+                    ? "bg-emerald-100 text-emerald-800"
+                    : "bg-rose-100 text-rose-800";
+                const amountClass = isCredit ? "text-emerald-600" : "text-rose-600";
+                const sign = isCredit ? "+" : "−";
+                const icon = isCredit ? "↓" : "↑";
+
+                return `
+                    <div class="rounded-2xl theme-surface border theme-border p-3.5 flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-black ${badgeClass}">${icon}</span>
+                                <span class="text-xs font-extrabold text-slate-900">${escapeHTML(txn.note)}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-600 mt-1 truncate">${escapeHTML(txn.ref)}</div>
+                            <div class="text-[10px] text-slate-400 font-semibold mt-0.5">${escapeHTML(txn.date)} • ${escapeHTML(txn.id)}</div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="text-sm font-black ${amountClass}">${sign}₹${txn.amount}</div>
+                            <div class="text-[10px] font-bold text-slate-400">${isCredit ? "Credit" : "Debit"}</div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        /* =====================================================================
+           FEEDBACK & STAR RATING SYSTEM
+        ===================================================================== */
+
+        /**
+         * Renders filled/empty stars based on the active star count.
+         */
+        function renderFeedbackStars(activeCount) {
+            document.querySelectorAll(".feedback-star").forEach(btn => {
+                const val = parseInt(btn.getAttribute("data-star"), 10);
+                if (val <= activeCount) {
+                    btn.textContent = "★";
+                    btn.classList.remove("text-white/35");
+                    btn.classList.add("text-amber-300");
+                } else {
+                    btn.textContent = "☆";
+                    btn.classList.remove("text-amber-300");
+                    btn.classList.add("text-white/35");
+                }
+            });
+            const labelEl = document.getElementById("star-rating-label");
+            if (labelEl) labelEl.textContent = STAR_LABELS[activeCount] || STAR_LABELS[0];
+        }
+
+        function setFeedbackRating(stars) {
+            selectedFeedbackStars = stars;
+            renderFeedbackStars(stars);
+        }
+
+        function hoverFeedbackRating(stars) {
+            renderFeedbackStars(stars);
+        }
+
+        function resetFeedbackHover() {
+            renderFeedbackStars(selectedFeedbackStars);
+        }
+
+        /**
+         * Safely escapes HTML characters before rendering user text.
+         */
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>"']/g, ch => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+            }[ch]));
+        }
+
+        /**
+         * Appends a feedback review card to the Campus Reviews grid and updates average rating.
+         */
+        function appendReviewCard(review) {
+            const grid = document.getElementById("reviews-grid");
+            if (!grid) return;
+            const starsStr = "★".repeat(review.stars) + "☆".repeat(5 - review.stars);
+            const card = document.createElement("div");
+            card.className = "rounded-3xl theme-surface border theme-border p-5 shadow-sm animate-slide-up";
+            card.innerHTML = `
+                <div class="text-amber-500 text-sm mb-2">${starsStr}</div>
+                <p class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">"${escapeHTML(review.message)}"</p>
+                <div class="mt-4 text-xs font-extrabold theme-accent-text">— ${escapeHTML(review.name)}, ${escapeHTML(review.branch)}</div>
+            `;
+            grid.prepend(card);
+        }
+
+        function updateAverageRatingDisplay() {
+            const total = savedRatingsList.length;
+            const avg = (savedRatingsList.reduce((a, b) => a + b, 0) / total).toFixed(1);
+            const avgEl = document.getElementById("avg-rating-text");
+            const countEl = document.getElementById("total-ratings-count");
+            if (avgEl) avgEl.textContent = `${avg} / 5.0`;
+            if (countEl) countEl.textContent = `(${total} review${total === 1 ? "" : "s"})`;
+        }
+
+        /**
+         * Handles student star rating & feedback submission.
+         */
+        function handleFeedbackSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById("fb-name").value.trim();
+            const branch = document.getElementById("fb-branch").value.trim();
+            const message = document.getElementById("fb-message").value.trim();
+
+            if (selectedFeedbackStars < 1) {
+                showToast("Please tap a star (1–5) to select your rating!", "error");
+                return;
+            }
+
+            if (!name || !branch || !message) {
+                showToast("Please fill in your name, branch, and feedback!", "error");
+                return;
+            }
+
+            const newReview = { stars: selectedFeedbackStars, name, branch, message };
+            appendReviewCard(newReview);
+            savedRatingsList.push(selectedFeedbackStars);
+            updateAverageRatingDisplay();
+
+            try {
+                const existing = JSON.parse(localStorage.getItem(STORAGE_FEEDBACK) || "[]");
+                existing.push(newReview);
+                localStorage.setItem(STORAGE_FEEDBACK, JSON.stringify(existing));
+            } catch (err) {
+                // Ignore storage errors in restricted iframes
+            }
+
+            document.getElementById("feedback-form").reset();
+            setFeedbackRating(0);
+            triggerSparkleBurst(event);
+            showToast("Thank you for your ⭐ feedback! Added to AITAM Reviews ❤️");
+        }
+
+        /**
+         * Opens WhatsApp with the student's star rating and feedback prefilled.
+         */
+        function sendFeedbackOnWhatsApp() {
+            if (selectedFeedbackStars < 1) {
+                showToast("Please tap a star (1–5) before sending on WhatsApp!", "error");
+                return;
+            }
+            const name = document.getElementById("fb-name").value.trim() || "AITAM Student";
+            const branch = document.getElementById("fb-branch").value.trim() || "AITAM, Tekkali";
+            const message = document.getElementById("fb-message").value.trim() || "Great print & delivery service!";
+            const starsStr = "⭐".repeat(selectedFeedbackStars);
+            const text = `⭐ *AITAM PrintHub Feedback*\nRating: ${starsStr} (${selectedFeedbackStars}/5)\nName: ${name} (${branch})\nFeedback: ${message}`;
+            window.open(`https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+        }
+
+        /**
+         * Loads any saved student feedback from localStorage on startup.
+         */
+        function loadSavedFeedback() {
+            try {
+                const existing = JSON.parse(localStorage.getItem(STORAGE_FEEDBACK) || "[]");
+                existing.forEach(item => {
+                    appendReviewCard(item);
+                    savedRatingsList.push(item.stars || 5);
+                });
+                updateAverageRatingDisplay();
+            } catch (err) {
+                // Ignore storage errors
+            }
+        }
+
+        /* =====================================================================
+           TOAST, SERVICE TABS, CALCULATORS & CART
+        ===================================================================== */
+
+        /**
+         * Displays a sleek non-blocking toast message.
+         */
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            const bgClass = type === "error"
+                ? "bg-rose-600 text-white"
+                : "bg-slate-900 text-white border border-white/15";
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold animate-slide-up ${bgClass}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3400);
+        }
+
+        /**
+         * Switches between Document Print and Passport Photo tabs.
+         */
+        function switchServiceTab(tab) {
+            const printTab = document.getElementById("tab-print");
+            const photoTab = document.getElementById("tab-photo");
+            const printPanel = document.getElementById("panel-print");
+            const photoPanel = document.getElementById("panel-photo");
+
+            if (tab === "print") {
+                printPanel.classList.remove("hidden");
+                photoPanel.classList.add("hidden");
+                printTab.className = "py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 bg-white theme-accent-text shadow-sm";
+                photoTab.className = "py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
+            } else {
+                photoPanel.classList.remove("hidden");
+                printPanel.classList.add("hidden");
+                photoTab.className = "py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 bg-white theme-accent-text shadow-sm";
+                printTab.className = "py-3 px-4 rounded-2xl text-sm font-extrabold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900";
+            }
+        }
+
+        /**
+         * Quick-selects a print mode from the rate cards and scrolls to the order form.
+         */
+        function quickSelectPrint(mode) {
+            switchServiceTab("print");
+            const radio = document.querySelector(`input[name="printType"][value="${mode}"]`);
+            if (radio) {
+                radio.checked = true;
+                updatePrintEstimate();
+            }
+            document.getElementById("order-section").scrollIntoView({ behavior: "smooth" });
+        }
+
+        /**
+         * Handles document file selection and updates label.
+         */
+        function handleDocFileChange(event) {
+            const file = event.target.files[0];
+            const label = document.getElementById("doc-file-name");
+            if (file) {
+                selectedDocFileName = file.name;
+                label.textContent = `Selected: ${file.name}`;
+                showToast(`File "${file.name}" ready!`);
+            }
+        }
+
+        /**
+         * Recalculates live document print cost.
+         */
+        function updatePrintEstimate() {
+            const selected = document.querySelector('input[name="printType"]:checked');
+            const typeKey = selected ? selected.value : "bw_single";
+            const info = PRINT_RATES[typeKey];
+            const pages = Math.max(1, parseInt(document.getElementById("doc-pages").value, 10) || 1);
+            const copies = Math.max(1, parseInt(document.getElementById("doc-copies").value, 10) || 1);
+            const binding = parseInt(document.getElementById("doc-binding").value, 10) || 0;
+
+            const printTotal = pages * info.rate * copies;
+            const bindingTotal = binding * copies;
+            const total = printTotal + bindingTotal;
+
+            document.getElementById("print-live-price").textContent = `₹${total}`;
+            let breakdown = `A4 Paper • ${pages} ${info.unit}${pages > 1 ? "s" : ""} × ₹${info.rate} × ${copies} cop${copies > 1 ? "ies" : "y"}`;
+            if (binding > 0) breakdown += ` + ₹${bindingTotal} finishing`;
+            document.getElementById("print-price-breakdown").textContent = breakdown;
+
+            return { info, pages, copies, binding, total };
+        }
+
+        /**
+         * Adds configured document print job to cart.
+         */
+        function addPrintToCart(event) {
+            const est = updatePrintEstimate();
+            const bindingSelect = document.getElementById("doc-binding");
+            const bindingText = bindingSelect.options[bindingSelect.selectedIndex].text;
+
+            cart.push({
+                id: Date.now() + Math.random(),
+                category: "Document Print (A4)",
+                title: est.info.label,
+                details: `A4 Size Paper • ${est.pages} ${est.info.unit}(s) × ${est.copies} copy | ${est.binding > 0 ? bindingText : "No Binding"}`,
+                file: selectedDocFileName || "Will send file on WhatsApp",
+                price: est.total
+            });
+
+            renderCart();
+            triggerSparkleBurst(event);
+            showToast(`Added ${est.info.label} (A4 • ₹${est.total}) to cart!`);
+        }
+
+        /**
+         * Handles passport photo file selection and renders a live thumbnail preview.
+         */
+        function handlePhotoFileChange(event) {
+            const file = event.target.files[0];
+            const previewBox = document.getElementById("photo-preview-box");
+            const nameEl = document.getElementById("photo-file-name");
+            if (file) {
+                selectedPhotoFileName = file.name;
+                nameEl.textContent = `Selected: ${file.name}`;
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    previewBox.innerHTML = `<img src="${e.target.result}" alt="Passport Photo Preview" class="w-full h-full object-cover">`;
+                };
+                reader.readAsDataURL(file);
+                showToast(`Photo "${file.name}" preview ready!`);
+            }
+        }
+
+        /**
+         * Recalculates passport photo pack total based on ₹4 per photo.
+         */
+        function updatePhotoEstimate() {
+            const selected = document.querySelector('input[name="photoPack"]:checked');
+            const count = selected ? parseInt(selected.value.split("|")[0], 10) : 8;
+            const total = count * PHOTO_UNIT_RATE;
+
+            document.getElementById("photo-live-price").textContent = `₹${total}`;
+            document.getElementById("photo-price-breakdown").textContent = `${count} Glossy Passport Photos × ₹${PHOTO_UNIT_RATE} each`;
+
+            return { count, total };
+        }
+
+        /**
+         * Adds selected passport photo pack to cart.
+         */
+        function addPhotoToCart(event) {
+            const est = updatePhotoEstimate();
+            const bgPref = document.getElementById("photo-bg").value;
+
+            cart.push({
+                id: Date.now() + Math.random(),
+                category: "Passport Photos",
+                title: `${est.count} Glossy Passport Photos (₹${PHOTO_UNIT_RATE}/photo)`,
+                details: `${est.count} pcs × ₹${PHOTO_UNIT_RATE} | ${bgPref}`,
+                file: selectedPhotoFileName || "Will send photo on WhatsApp",
+                price: est.total
+            });
+
+            renderCart();
+            triggerSparkleBurst(event);
+            showToast(`Added ${est.count} Passport Photos (₹${est.total}) to cart!`);
+        }
+
+        /**
+         * Removes an item from the cart by its ID.
+         */
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            renderCart();
+            showToast("Item removed from cart.");
+        }
+
+        /**
+         * Renders cart items, item counts, total payable amount, and live wallet status.
+         */
+        function renderCart() {
+            const list = document.getElementById("cart-items-list");
+            const badge = document.getElementById("cart-badge");
+            const navCount = document.getElementById("nav-cart-count");
+            const subtotalEl = document.getElementById("cart-subtotal");
+            const totalEl = document.getElementById("cart-total");
+
+            const count = cart.length;
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+            badge.textContent = `${count} Item${count === 1 ? "" : "s"}`;
+            navCount.textContent = count;
+            subtotalEl.textContent = `₹${total}`;
+            totalEl.textContent = `₹${total}`;
+
+            if (count === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-6 px-4 rounded-2xl theme-surface border border-dashed theme-border">
+                        <p class="text-sm font-bold text-slate-700">Your cart is empty.</p>
+                        <p class="text-xs text-slate-500 mt-1">Add a document print or passport photos to begin!</p>
+                    </div>
+                `;
+            } else {
+                list.innerHTML = cart.map(item => `
+                    <div class="rounded-2xl theme-surface border theme-border p-3.5 flex items-start justify-between gap-3 animate-slide-up">
+                        <div class="min-w-0">
+                            <div class="text-[10px] font-black uppercase tracking-wider theme-accent-text">${escapeHTML(item.category)}</div>
+                            <div class="text-sm font-extrabold text-slate-900 truncate">${escapeHTML(item.title)}</div>
+                            <div class="text-xs text-slate-600 mt-0.5">${escapeHTML(item.details)}</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5 truncate">File: ${escapeHTML(item.file)}</div>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <div class="text-sm font-black text-slate-900">₹${item.price}</div>
+                            <button type="button" onclick="removeFromCart(${item.id})" class="mt-1 text-[11px] font-bold text-rose-600 hover:underline">Remove</button>
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            renderWalletCheckoutStatus();
+        }
+
+        /* =====================================================================
+           WALLET-ONLY CHECKOUT & 2-STEP WHATSAPP ORDER MODAL
+        ===================================================================== */
+
+        /**
+         * Validates cart & strict wallet balance (NO Cash on Delivery) before opening confirmation modal.
+         */
+        function handleCheckoutSubmit(event) {
+            event.preventDefault();
+            if (cart.length === 0) {
+                showToast("Please add at least one print or photo pack to your cart first!", "error");
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+            // Enforce strict Website Wallet Only policy
+            if (walletBalance < total) {
+                const shortfall = total - walletBalance;
+                showToast(`Low Wallet Balance! Need ₹${shortfall} more (No Cash on Delivery).`, "error");
+                openWalletModal("add", shortfall);
+                return;
+            }
+
+            const name = document.getElementById("student-name").value.trim();
+            const roll = document.getElementById("student-roll").value.trim().toUpperCase();
+            const branch = document.getElementById("student-branch").value;
+            const phone = document.getElementById("student-phone").value.trim();
+            const spot = document.getElementById("campus-spot").value;
+            const slot = document.getElementById("delivery-window").value;
+
+            const token = `AITAM-${Math.floor(1000 + Math.random() * 9000)}`;
+            pendingOrderToken = token;
+            pendingOrderTotal = total;
+            pendingOrderItemCount = cart.length;
+
+            const remainingBalance = walletBalance - total;
+
+            const itemsText = cart.map((item, idx) =>
+                `${idx + 1}. ${item.category} — ${item.title}\n   Details: ${item.details}\n   File: ${item.file}\n   Price: ₹${item.price}`
+            ).join("\n");
+
+            latestOrderMessage =
+`🖨️ *NEW AITAM PRINTHUB ORDER*
+Token: *${token}*
+📍 College: AITAM, Tekkali (Campus Only)
+
+👤 *Student Details*
+Name: ${name}
+Roll No: ${roll}
+Branch: ${branch}
+Phone: ${phone}
+
+📦 *Order Items*
+${itemsText}
+
+🚚 *Delivery & Wallet Payment*
+Spot: ${spot}
+Slot: ${slot}
+Delivery Fee: FREE (Min. 1–2 Days)
+Payment Mode: *WEBSITE WALLET ONLY (No Cash on Delivery)*
+Wallet Balance Before Order: ₹${walletBalance}
+💰 *Paid from Wallet: ₹${total}*
+Remaining Wallet Balance: ₹${remainingBalance}
+
+(Please attach your PDF / Passport Photo right below this message!)`;
+
+            document.getElementById("modal-token").textContent = token;
+            document.getElementById("modal-summary").textContent = latestOrderMessage;
+            document.getElementById("modal-whatsapp-link").href = `https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(latestOrderMessage)}`;
+            resetModalSecurityState();
+            document.getElementById("order-modal").classList.remove("hidden");
+            triggerSparkleBurst(event);
+        }
+
+        /**
+         * Resets the Order Modal to its locked security state before WhatsApp is opened.
+         */
+        function resetModalSecurityState() {
+            whatsappOrderSent = false;
+            const iconBox = document.getElementById("modal-status-icon");
+            const heading = document.getElementById("modal-heading");
+            const secBox = document.getElementById("modal-security-box");
+            const secTitle = document.getElementById("modal-security-title");
+            const secDesc = document.getElementById("modal-security-desc");
+            const doneBtn = document.getElementById("modal-done-btn");
+
+            iconBox.className = "w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3 transition";
+            iconBox.innerHTML = `<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>`;
+            heading.textContent = "1 Step Left to Complete!";
+            secBox.className = "rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 space-y-1.5";
+            secTitle.textContent = "Security Check: Send on WhatsApp & Attach Files First";
+            secDesc.innerHTML = `Your wallet balance (<strong>₹${pendingOrderTotal}</strong>) will be <strong>deducted only when you finish</strong> after sending the order &amp; files on WhatsApp.`;
+
+            doneBtn.textContent = "🔒 Done (Locked)";
+            doneBtn.className = "py-2.5 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs transition cursor-not-allowed";
+        }
+
+        /**
+         * Unlocks the Done / Complete button in the background once WhatsApp is opened.
+         */
+        function markWhatsAppSent() {
+            whatsappOrderSent = true;
+            const iconBox = document.getElementById("modal-status-icon");
+            const heading = document.getElementById("modal-heading");
+            const secBox = document.getElementById("modal-security-box");
+            const secTitle = document.getElementById("modal-security-title");
+            const secDesc = document.getElementById("modal-security-desc");
+            const doneBtn = document.getElementById("modal-done-btn");
+
+            iconBox.className = "w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3 transition";
+            iconBox.innerHTML = `<svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
+            heading.textContent = "WhatsApp Opened — Attach Files!";
+            secBox.className = "rounded-2xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-900 space-y-1.5";
+            secTitle.textContent = "✅ Step 1 Done! Tap Complete to Pay from Wallet";
+            secDesc.innerHTML = `Once you send the message &amp; attach your PDF/Photo in WhatsApp (<strong>9381250578</strong>), tap <strong>Pay ₹${pendingOrderTotal} &amp; Finish</strong> below.`;
+
+            doneBtn.textContent = `✅ Pay ₹${pendingOrderTotal} & Finish`;
+            doneBtn.className = "py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-xs transition shadow-md cursor-pointer";
+        }
+
+        /**
+         * Copies order summary text safely using execCommand for iframe compatibility.
+         */
+        function copyOrderSummary() {
+            const temp = document.createElement("textarea");
+            temp.value = latestOrderMessage;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand("copy");
+                showToast("Order summary copied!");
+            } catch (err) {
+                showToast("Could not copy automatically. Please open WhatsApp directly.", "error");
+            }
+            document.body.removeChild(temp);
+        }
+
+        /**
+         * Re-checks wallet balance, deducts order cost, logs debit transaction, and clears cart.
+         */
+        function completeOrderModal(event) {
+            if (!whatsappOrderSent) {
+                showToast("🔒 Security Check: Please tap 'Step 1: Send on WhatsApp & Attach Files' first!", "error");
+                return;
+            }
+
+            if (walletBalance < pendingOrderTotal) {
+                const shortfall = pendingOrderTotal - walletBalance;
+                document.getElementById("order-modal").classList.add("hidden");
+                showToast(`Insufficient wallet balance! Need ₹${shortfall} more.`, "error");
+                openWalletModal("add", shortfall);
+                return;
+            }
+
+            // Deduct from Website Wallet & record history entry
+            walletBalance -= pendingOrderTotal;
+            walletTransactions.unshift({
+                id: pendingOrderToken,
+                type: "debit",
+                amount: pendingOrderTotal,
+                note: `PrintHub Order (${pendingOrderItemCount} item${pendingOrderItemCount === 1 ? "" : "s"})`,
+                ref: "Paid via Website Wallet (No COD)",
+                date: formatTxnTimestamp()
+            });
+            saveWalletState();
+
+            document.getElementById("order-modal").classList.add("hidden");
+            cart = [];
+            renderCart();
+            updateWalletDisplays();
+            document.getElementById("checkout-form").reset();
+            triggerSparkleBurst(event);
+            showToast(`✅ Paid ₹${pendingOrderTotal} from Wallet! Remaining: ₹${walletBalance}`);
+        }
+
+        /**
+         * Closes the modal without deducting from wallet so the student can edit their cart.
+         */
+        function cancelOrderModal() {
+            document.getElementById("order-modal").classList.add("hidden");
+            showToast("Order cancelled — nothing was deducted from your wallet.");
+        }
+
+        /* =====================================================================
+           HERO VFX CANVAS, THEME SWITCHER & SPARKLE BURST
+        ===================================================================== */
+
+        /**
+         * Initializes responsive interactive stardust & constellation VFX in the hero section.
+         */
+        function initHeroVFX() {
+            const canvas = document.getElementById("hero-vfx-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            const heroSection = canvas.parentElement;
+            let width = 0;
+            let height = 0;
+            const pointer = { x: null, y: null };
+
+            function resize() {
+                width = canvas.width = heroSection.offsetWidth;
+                height = canvas.height = heroSection.offsetHeight;
+                const count = Math.min(60, Math.max(24, Math.floor((width * height) / 14000)));
+                const colors = THEME_PARTICLE_COLORS[currentTheme] || THEME_PARTICLE_COLORS.aurora;
+                heroParticles = Array.from({ length: count }, (_, i) => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.55,
+                    vy: (Math.random() - 0.5) * 0.55,
+                    r: 1.6 + Math.random() * 2.2,
+                    color: colors[i % colors.length]
+                }));
+            }
+
+            heroSection.addEventListener("mousemove", e => {
+                const rect = canvas.getBoundingClientRect();
+                pointer.x = e.clientX - rect.left;
+                pointer.y = e.clientY - rect.top;
+            });
+            heroSection.addEventListener("mouseleave", () => {
+                pointer.x = null;
+                pointer.y = null;
+            });
+            window.addEventListener("resize", resize);
+            resize();
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < heroParticles.length; i++) {
+                    const p = heroParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < heroParticles.length; j++) {
+                        const q = heroParticles[j];
+                        const dx = p.x - q.x;
+                        const dy = p.y - q.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < 110) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(q.x, q.y);
+                            ctx.strokeStyle = `rgba(255,255,255,${(1 - dist / 110) * 0.18})`;
+                            ctx.lineWidth = 0.9;
+                            ctx.stroke();
+                        }
+                    }
+
+                    if (pointer.x !== null) {
+                        const distP = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+                        if (distP < 130) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(pointer.x, pointer.y);
+                            ctx.strokeStyle = `rgba(255,255,255,${(1 - distP / 130) * 0.32})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        /**
+         * Switches the website colour theme and syncs dots, pills, and VFX particles.
+         */
+        function setTheme(themeName) {
+            currentTheme = themeName;
+            document.documentElement.setAttribute("data-theme", themeName);
+
+            document.querySelectorAll("[data-theme-dot]").forEach(dot => {
+                dot.classList.toggle("theme-dot-active", dot.getAttribute("data-theme-dot") === themeName);
+            });
+            document.querySelectorAll("[data-theme-pill]").forEach(pill => {
+                pill.classList.toggle("mobile-theme-active", pill.getAttribute("data-theme-pill") === themeName);
+            });
+
+            const colors = THEME_PARTICLE_COLORS[themeName] || THEME_PARTICLE_COLORS.aurora;
+            heroParticles.forEach((p, idx) => {
+                p.color = colors[idx % colors.length];
+            });
+        }
+
+        /**
+         * Creates a celebratory theme-matched sparkle burst at click/tap location.
+         */
+        function triggerSparkleBurst(event) {
+            const x = event && event.clientX ? event.clientX : window.innerWidth / 2;
+            const y = event && event.clientY ? event.clientY : window.innerHeight / 2;
+            const colors = THEME_SPARKLE_COLORS[currentTheme] || THEME_SPARKLE_COLORS.aurora;
+
+            for (let i = 0; i < 14; i++) {
+                const el = document.createElement("span");
+                el.className = "sparkle-particle";
+                const angle = (Math.PI * 2 * i) / 14;
+                const dist = 35 + Math.random() * 45;
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+                el.style.background = colors[i % colors.length];
+                el.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+                el.style.setProperty("--ty", `${Math.sin(angle) * dist}px`);
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 750);
+            }
+        }
+
+        // Support closing the Wallet Modal via Escape key
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") {
+                const walletModal = document.getElementById("wallet-modal");
+                if (walletModal && !walletModal.classList.contains("hidden")) {
+                    closeWalletModal();
+                }
+            }
+        });
+
+        // Start calculations, wallet persistence, feedback & VFX cleanly on window load
+        window.onload = function () {
+            loadWalletState();
+            updatePrintEstimate();
+            updatePhotoEstimate();
+            initHeroVFX();
+            renderFeedbackStars(0);
+            loadSavedFeedback();
+        };
+    </script>
+</body>
+</html>
